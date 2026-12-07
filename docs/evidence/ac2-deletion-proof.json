@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-07T05:07:48.841624+00:00",
-  "database": "PostgreSQL 16.16 via the PG16 tunnel",
-  "contact_id": "ddea0034-1586-48ff-872e-64f66226bded",
+  "generated_at": "2026-12-07T05:29:06.249812+00:00",
+  "database": "PostgreSQL 16.16 live instance (connection string supplied through the environment only)",
+  "contact_id": "f711086d-1dfa-42d5-9486-bee7fe7b1c92",
   "note": "LIVE_CONTACT id is a randomly generated fictional member",
   "before": {
     "track_identity_link_live": 2,
@@ -16,13 +16,13 @@
     "track_event_raw_anonymous_survivors": 5
   },
   "deletion_result": {
-    "contact_id": "ddea0034-1586-48ff-872e-64f66226bded",
+    "contact_id": "f711086d-1dfa-42d5-9486-bee7fe7b1c92",
     "status": "done",
     "links_removed": 2,
     "events_anonymised": 5,
     "agg_rows_anonymised": 3,
     "residual_contact_refs": 0,
-    "log_id": "d037c68e-3bf0-4a66-beda-43f4c41b8d86"
+    "log_id": "ce63eb3d-e44d-4864-8081-11428962caaa"
   },
   "op_log": {
     "action": "track.account_deletion",

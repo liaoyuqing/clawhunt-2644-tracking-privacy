@@ -17,6 +17,15 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from trackingsdk.static_scan import scan_source, scan_tree
+def _force_utf8_streams() -> None:
+    """Keep Chinese detail text printable on a GBK console (CI runner)."""
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure is not None:
+            try:
+                reconfigure(encoding="utf-8", errors="backslashreplace", line_buffering=True)
+            except (ValueError, OSError):
+                continue
 
 OFFENDING_SAMPLE = (
     "from trackingsdk.platform_adapter import WeAppPlatformAdapter\n"
@@ -27,6 +36,7 @@ OFFENDING_SAMPLE = (
 
 
 def main(argv: list[str] | None = None) -> int:
+    _force_utf8_streams()
     parser = argparse.ArgumentParser(description="Static check for device id access")
     parser.add_argument("--root", default=str(ROOT))
     parser.add_argument("--json", dest="json_out", default=None)

@@ -13,6 +13,7 @@ import pathlib
 import subprocess
 import sys
 
+from conftest import child_env
 from trackingsdk.catalogue_check import check_document, parse_inventory, verify_inventory
 from trackingsdk.events import TRACK_EVENTS
 
@@ -27,6 +28,9 @@ def _run(*args: str) -> subprocess.CompletedProcess[str]:
         cwd=str(ROOT),
         capture_output=True,
         text=True,
+        encoding="utf-8",
+        errors="replace",
+        env=child_env(),
         timeout=120,
     )
 

@@ -24,6 +24,14 @@ if ROOT not in sys.path:
 
 from server.models import Base, TrackAggDaily, TrackEventRaw, TrackIdentityLink  # noqa: E402
 
+def child_env() -> dict[str, str]:
+    """Environment for child CI scripts: always UTF-8, whatever the console."""
+    env = dict(os.environ)
+    env["PYTHONIOENCODING"] = "utf-8"
+    env.setdefault("PYTHONUTF8", "1")
+    return env
+
+
 ORG_ID = uuid.UUID("11111111-1111-4111-8111-111111111111")
 SITE_ID = uuid.UUID("22222222-2222-4222-8222-222222222222")
 

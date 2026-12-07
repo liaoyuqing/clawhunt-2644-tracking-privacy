@@ -15,6 +15,7 @@ import sys
 
 import pytest
 
+from conftest import child_env
 from trackingsdk.manifest_scan import (
     ANALYTICS_SDK_DENYLIST,
     ManifestScanResult,
@@ -32,6 +33,9 @@ def _run(script: pathlib.Path, *args: str) -> subprocess.CompletedProcess[str]:
         cwd=str(ROOT),
         capture_output=True,
         text=True,
+        encoding="utf-8",
+        errors="replace",
+        env=child_env(),
         timeout=120,
     )
 

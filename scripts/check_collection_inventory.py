@@ -19,7 +19,19 @@ if str(ROOT) not in sys.path:
 from trackingsdk.catalogue_check import check_document
 
 
+def _force_utf8_streams() -> None:
+    """Keep Chinese purpose text printable on a GBK console (CI runner)."""
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure is not None:
+            try:
+                reconfigure(encoding="utf-8", errors="backslashreplace", line_buffering=True)
+            except (ValueError, OSError):
+                continue
+
+
 def main(argv: list[str] | None = None) -> int:
+    _force_utf8_streams()
     parser = argparse.ArgumentParser(description="Validate the tracking collection inventory")
     parser.add_argument("--root", default=str(ROOT))
     parser.add_argument("--doc", default=None, help="inventory document to validate")

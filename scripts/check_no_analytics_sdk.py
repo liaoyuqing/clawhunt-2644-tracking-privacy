@@ -26,9 +26,21 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from trackingsdk.manifest_scan import scan_manifests  # noqa: E402
+def _force_utf8_streams() -> None:
+    """Keep Chinese detail text printable on a GBK console (CI runner)."""
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure is not None:
+            try:
+                reconfigure(encoding="utf-8", errors="backslashreplace", line_buffering=True)
+            except (ValueError, OSError):
+                continue
+
+
 
 
 def main(argv: list[str] | None = None) -> int:
+    _force_utf8_streams()
     parser = argparse.ArgumentParser(description="Fail when a third-party analytics SDK is declared")
     parser.add_argument("--root", default=str(ROOT))
     parser.add_argument("--json", dest="json_out", default=None)
