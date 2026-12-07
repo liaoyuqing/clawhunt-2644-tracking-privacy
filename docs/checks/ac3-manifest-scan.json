@@ -1,0 +1,17 @@
+{
+  "manifests": [
+    "E:/AI接单/Clawhunt/delivery/work/2644/requirements.txt",
+    "E:/AI接单/Clawhunt/delivery/work/2644/requirements-analytics-check.txt"
+  ],
+  "packages_checked": 4,
+  "declared_dependencies": [
+    "fastapi",
+    "psycopg",
+    "sqlalchemy",
+    "uvicorn"
+  ],
+  "deny_list_size": 27,
+  "analytics_sdks": [],
+  "violations": [],
+  "ok": true
+}

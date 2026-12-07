@@ -1,0 +1,6 @@
+# Drift guard: the package name set must equal requirements.txt exactly.
+# Adding an entry to only one of the two files fails scripts/check_no_analytics_sdk.py.
+fastapi>=0.115.0
+uvicorn>=0.30.0
+SQLAlchemy>=2.0.30
+psycopg[binary]>=3.1

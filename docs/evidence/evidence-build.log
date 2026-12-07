@@ -1,0 +1,11 @@
+﻿{
+  "ac1_leaks": [],
+  "ac2_after": {
+    "track_identity_link_live": 0,
+    "track_event_raw_with_contact": 0,
+    "track_agg_daily_with_contact": 0,
+    "track_event_raw_anonymous_survivors": 5
+  },
+  "png": "docs/evidence/ac1-ac2-plot.png",
+  "png_magic": "89504e47"
+}

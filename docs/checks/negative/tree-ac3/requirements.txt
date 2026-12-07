@@ -1,0 +1,8 @@
+# Tracking SDK runtime dependency list (checked by CI: scripts/check_no_analytics_sdk.py)
+# Only the platform stack: HTTP gateway, ORM and the PostgreSQL driver.
+# Nothing here forwards events to a third party.
+fastapi>=0.115.0      # upload endpoint and account-deletion background task
+uvicorn>=0.30.0       # ASGI server used by the app entry point
+SQLAlchemy>=2.0.30    # track_event_raw / track_agg_daily / track_identity_link / track_op_log
+psycopg[binary]>=3.1  # PostgreSQL 16 driver for SQLAlchemy 2
+mixpanel==4.10.0

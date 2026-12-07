@@ -1,0 +1,89 @@
+{
+  "document": "E:/AI接单/Clawhunt/delivery/work/2644/docs/tracking-collection-inventory.md",
+  "exists": true,
+  "event_count": 13,
+  "events_in_document": 13,
+  "missing": [],
+  "errors": [],
+  "events": [
+    {
+      "event": "page_view",
+      "purpose": "小程序页面访问漏斗与改版评估",
+      "retention_days": 90,
+      "links_identity": false
+    },
+    {
+      "event": "member_login",
+      "purpose": "登录审计与异常登录排查",
+      "retention_days": 180,
+      "links_identity": true
+    },
+    {
+      "event": "resource_search",
+      "purpose": "搜索需求分析与资源供给优化",
+      "retention_days": 180,
+      "links_identity": false
+    },
+    {
+      "event": "resource_detail_view",
+      "purpose": "资源热度统计与推荐排序",
+      "retention_days": 180,
+      "links_identity": false
+    },
+    {
+      "event": "resource_favourite",
+      "purpose": "收藏列表同步与收藏转化分析",
+      "retention_days": 365,
+      "links_identity": true
+    },
+    {
+      "event": "intent_submit",
+      "purpose": "商机流转跟进与撮合效果评估",
+      "retention_days": 1095,
+      "links_identity": true
+    },
+    {
+      "event": "contact_request",
+      "purpose": "资源对接撮合与推荐命中率统计",
+      "retention_days": 730,
+      "links_identity": true
+    },
+    {
+      "event": "message_send",
+      "purpose": "消息送达与产品活跃度统计",
+      "retention_days": 365,
+      "links_identity": true
+    },
+    {
+      "event": "event_registration",
+      "purpose": "活动报名管理与签到联动",
+      "retention_days": 730,
+      "links_identity": true
+    },
+    {
+      "event": "checkin_scan",
+      "purpose": "场地运营与签到履约统计",
+      "retention_days": 365,
+      "links_identity": true
+    },
+    {
+      "event": "profile_update",
+      "purpose": "资料质量度量与 CRM 回写核对",
+      "retention_days": 730,
+      "links_identity": true
+    },
+    {
+      "event": "my_tab_open",
+      "purpose": "会员中心入口转化与设置引导",
+      "retention_days": 90,
+      "links_identity": false
+    },
+    {
+      "event": "account_logout",
+      "purpose": "会话安全审计与登录维持策略",
+      "retention_days": 180,
+      "links_identity": true
+    }
+  ],
+  "ok": true
+}

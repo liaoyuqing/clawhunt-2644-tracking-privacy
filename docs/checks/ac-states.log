@@ -1,0 +1,15 @@
+AC | state item | expected | measured | evidence file
+AC1 | sensitive value masking before upload | 4 formats replaced, 0 raw values in the transport payload | 4 masked, raw_values_found_in_payload=[] | docs/evidence/ac1-transport-payload.json
+AC1 | device id static gate | check_forbidden_device_id.py exit 0, findings 0 | exit 0, findings 0 | docs/checks/ac1-device-id-scan.log
+AC1 | device id static gate negative control | injected getDeviceId accessor is found, exit 1 | exit 1, 1 finding at trackingsdk/leak.py line 2 | docs/checks/negative/ac1-device-id-negative.log
+AC2 | identity links after deletion | 0 live rows | 0 | docs/evidence/ac2-deletion-proof.json
+AC2 | raw events with contact_id after deletion | 0 rows | 0 | docs/evidence/ac2-deletion-proof.json
+AC2 | roll-up rows with contact_id after deletion | 0 rows | 0 | docs/evidence/ac2-deletion-proof.json
+AC2 | anonymous events kept | 5 rows | 5 | docs/evidence/ac2-deletion-proof.json
+AC2 | operation log written | action track.account_deletion, status done | action track.account_deletion, status done | docs/evidence/ac2-deletion-proof.json
+AC2 | full suite on PostgreSQL 16 | 62 passed | 62 passed in 49.75s | docs/checks/pytest-pg16.log
+AC2 | full suite on SQLite (CI default) | 62 passed | 62 passed in 6.90s | docs/checks/pytest-sqlite.log
+AC3 | analytics dependency gate | exit 0, analytics_sdks [] | exit 0, analytics_sdks [] | docs/checks/ac3-manifest-scan.log
+AC3 | analytics dependency gate negative control | one analytics SDK appended turns it red | exit 1, requirement_is_analytics_sdk mixpanel==4.10.0 | docs/checks/negative/ac3-manifest-negative.log
+AC4 | collection inventory gate | exit 0, 13 events | exit 0, 13 events | docs/checks/ac4-inventory.log
+AC4 | collection inventory gate negative control | missing account_logout row is reported | exit 1, missing [account_logout] | docs/checks/negative/ac4-inventory-negative.log

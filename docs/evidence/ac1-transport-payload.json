@@ -1,0 +1,32 @@
+{
+  "generated_at": "2026-12-07T05:07:47.413764+00:00",
+  "client_input": {
+    "note": "call 13900001111",
+    "profile_no": "11010519491231002X",
+    "reach": "sample.user@example.com",
+    "payee": "6222020000000000000",
+    "phone": "13900001111"
+  },
+  "transport_payload": {
+    "event_id": "fff7580e-7ae0-4563-9ef3-6c23b35954b4",
+    "event": "intent_submit",
+    "occurred_at": 1796620067413,
+    "anon_track_id": "anon-evidence-1",
+    "contact_id": null,
+    "props": {
+      "note": "[SENSITIVE_PHONE_MASKED]",
+      "profile_no": "[SENSITIVE_ID_CARD_MASKED]",
+      "reach": "[SENSITIVE_EMAIL_MASKED]",
+      "payee": "[SENSITIVE_BANK_CARD_MASKED]",
+      "path": "/resource/list"
+    }
+  },
+  "mask_hit_total": 4,
+  "raw_values_found_in_payload": [],
+  "expected_placeholders": {
+    "phone": "[SENSITIVE_PHONE_MASKED]",
+    "id_card": "[SENSITIVE_ID_CARD_MASKED]",
+    "email": "[SENSITIVE_EMAIL_MASKED]",
+    "bank_card": "[SENSITIVE_BANK_CARD_MASKED]"
+  }
+}
